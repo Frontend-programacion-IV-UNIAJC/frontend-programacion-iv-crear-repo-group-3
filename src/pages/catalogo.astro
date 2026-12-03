@@ -1,37 +1,48 @@
+
 ---
 import Layout from "../layouts/Layout.astro";
 import Filtros from "../components/catalogo/Filtros.astro";
 import BarraDeBusqueda from "../components/catalogo/BarraDeBusqueda.astro";
 import CardGrid from "../components/catalogo/CardGrid.astro";
 import Paginacion from "../components/catalogo/Paginacion.astro";
-import { categorias, dificultades } from "../data/datos-de-prueba.js";
 import { obtenerObras } from "../services/api";
+import { obtenerPeriodo } from "../utils/periodos.js";
 
 const obras = await obtenerObras();
-console.log(obras[0]);
+
+const categorias = [...new Set(obras.map((obra) => obra.categoria))].sort();
+
+const periodos = [
+  ...new Set(obras.map((obra) => obtenerPeriodo(obra.fecha)))
+].sort();
 ---
 
 <Layout
-  titulo="Catalogo — SaborU"
-  descripcion="Catalogo de recetas rapidas con tiempo y dificultad visibles."
+  titulo="Catálogo — ArteAbierto"
+  descripcion="Explora y descubre obras de arte del Art Institute of Chicago."
   activo="catalogo"
 >
   <div class="contenedor">
-    <p class="rotulo">Catalogo</p>
-    <h1>Que puedes cocinar hoy</h1>
+    <p class="rotulo">Catálogo</p>
+    <h1>Explora obras de arte</h1>
     <p class="entrada">
-      Filtra por categoria o por dificultad. Cada ficha indica cuanto tarda de
-      verdad, no cuanto dura el video.
+      Descubre obras de diferentes artistas, técnicas y períodos históricos.
     </p>
 
     <div class="catalogo">
-      <Filtros categorias={categorias} dificultades={dificultades} />
+      <Filtros categorias={categorias} periodos={periodos} />
 
       <div class="catalogo__resultados">
         <BarraDeBusqueda />
-        <p class="catalogo__conteo" role="status">
+
+        <p class="catalogo__conteo" id="conteo-obras" role="status" aria-live="polite">
           <strong>{obras.length}</strong> obras encontradas
-        </p>
+            </p>
+
+            <p id="sin-resultados" hidden>
+              No se encontraron obras. Intenta cambiar la búsqueda o los filtros.
+            </p>
+
         <CardGrid obras={obras} />
         <Paginacion actual={1} total={3} />
       </div>
@@ -73,3 +84,6 @@ console.log(obras[0]);
     color: var(--color-texto);
   }
 </style>
+<script>
+  import "../scripts/catalogo.js";
+</script>
