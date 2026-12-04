@@ -1,47 +1,47 @@
 ---
-//Paginacion.astro
-//Hoy se ve. Cambia de pagina cuando agreguemos JavaScript
-const {actual=1, total=3}=Astro.props;
-const paginas = Array.from({length:total},(_,i)=>i+1);
 ---
-<nav class="paginacion" aria-label="paginas catalogo">
-  <button class=" paginacion_boton" type="button" disabled={actual===1}>Anterior</button>
-  <ol class="paginacion__lista">
-    {paginas.map((n)=> (
-      <li>
-        <button class="paginacion__boton paginacion__numero"
-        type="button"
-        aria-current={n === actual ? "page" : undefined}
-        aria-label={`Página ${n}`}
-        >
-          {n}
-        </button>
-      </li>
-      ))}
-  </ol>
-  <button class ="paginacion__boton" type="button" disabled={actual===total
-  }>Siguiente</button>
+
+<nav class="paginacion" id="paginacion" aria-label="Paginación del catálogo">
+  <button
+    class="paginacion__boton"
+    type="button"
+    data-accion="anterior"
+    disabled
+  >
+    Anterior
+  </button>
+
+  <p class="paginacion__estado" aria-live="polite">
+    Página <span id="pagina-actual">1</span>
+    de <span id="total-paginas">1</span>
+  </p>
+
+  <button
+    class="paginacion__boton"
+    type="button"
+    data-accion="siguiente"
+  >
+    Siguiente
+  </button>
 </nav>
+
 <style>
   .paginacion {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: var(--esp-2);
+    gap: var(--esp-3);
     margin-top: var(--esp-6);
   }
 
-  .paginacion__lista {
-    display: flex;
-    gap: var(--esp-1);
-    list-style: none;
+  .paginacion__estado {
     margin: 0;
-    padding: 0;
+    font-size: var(--texto-s);
+    color: var(--color-texto-suave);
   }
 
   .paginacion__boton {
-    min-width: 44px;
     min-height: 44px;
     padding: 0 var(--esp-3);
     font: inherit;
@@ -53,19 +53,9 @@ const paginas = Array.from({length:total},(_,i)=>i+1);
     cursor: pointer;
   }
 
-  .paginacion__numero {
-    padding: 0;
-  }
-
   .paginacion__boton:hover:not(:disabled) {
     border-color: var(--color-marca);
     color: var(--color-marca);
-  }
-
-  .paginacion__boton[aria-current="page"] {
-    background: var(--color-marca);
-    border-color: var(--color-marca);
-    color: #ffffff;
   }
 
   .paginacion__boton:disabled {
@@ -74,4 +64,3 @@ const paginas = Array.from({length:total},(_,i)=>i+1);
     cursor: not-allowed;
   }
 </style>
-

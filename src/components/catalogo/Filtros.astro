@@ -2,21 +2,35 @@
 // Filtros.astro
 // Una fila desplazable en el celular; una barra lateral en escritorio.
 // Hoy solo se ven. Empiezan a filtrar cuando agreguemos JavaScript.
-interface Props{
+
+interface Props {
   categorias?: string[];
-  dificultades?:string[];
+  periodos?: string[];
 }
 
-const { categorias = [], dificultades = [] } = Astro.props;
+const { categorias = [], periodos = [] } = Astro.props;
+
+const normalizar = (texto: string) =>
+  texto.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 ---
 
 <aside class="filtros" aria-label="Filtros del catálogo">
   <div class="filtros__grupo">
     <p class="filtros__titulo">Técnica</p>
     <ul class="filtros__lista">
-      <li><button class="filtro" type="button" aria-pressed="true">Todas</button></li>
-      {categorias.map((c) => (
-        <li><button class="filtro" type="button" aria-pressed="false">{c}</button></li>
+      <li>
+        <button class="filtro" type="button" data-filtro="categoria"
+          data-valor="" aria-pressed="true">
+          Todas
+        </button>
+      </li>
+      {categorias.map((categoria) => (
+        <li>
+          <button class="filtro" type="button" data-filtro="categoria"
+            data-valor={normalizar(categoria)} aria-pressed="false">
+            {categoria}
+          </button>
+        </li>
       ))}
     </ul>
   </div>
@@ -24,18 +38,30 @@ const { categorias = [], dificultades = [] } = Astro.props;
   <div class="filtros__grupo">
     <p class="filtros__titulo">Período</p>
     <ul class="filtros__lista">
-      {dificultades.map((d) => (
-        <li><button class="filtro" type="button" aria-pressed="false">{d}</button></li>
+      <li>
+        <button class="filtro" type="button" data-filtro="periodo"
+          data-valor="" aria-pressed="true">
+          Todos
+        </button>
+      </li>
+      {periodos.map((periodo) => (
+        <li>
+          <button class="filtro" type="button" data-filtro="periodo"
+            data-valor={normalizar(periodo)} aria-pressed="false">
+            {periodo}
+          </button>
+        </li>
       ))}
     </ul>
   </div>
 </aside>
+
 <style>
   .filtros {
     display: flex;
     flex-direction: column;
     gap: var(--esp-3);
-    min-width: 0; /* sin esto, la fila larga empuja la pagina hacia el lado */
+    min-width: 0;
   }
 
   .filtros__titulo {
@@ -47,7 +73,6 @@ const { categorias = [], dificultades = [] } = Astro.props;
     color: var(--color-texto-tenue);
   }
 
-  /* Celular: una fila que se desplaza de lado */
   .filtros__lista {
     display: flex;
     gap: var(--esp-2);
@@ -82,7 +107,6 @@ const { categorias = [], dificultades = [] } = Astro.props;
     color: #ffffff;
   }
 
-  /* Escritorio: tarjeta lateral y botones uno debajo del otro */
   @media (min-width: 900px) {
     .filtros {
       gap: var(--esp-5);

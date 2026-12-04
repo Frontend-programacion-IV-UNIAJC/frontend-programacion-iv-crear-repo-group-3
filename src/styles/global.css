@@ -127,3 +127,7 @@ a:hover {
   font-weight: 700;
   color: var(--color-texto-suave);
 }
+/* Ocultar elementos filtrados del catálogo */
+[hidden] {
+  display: none !important;
+}

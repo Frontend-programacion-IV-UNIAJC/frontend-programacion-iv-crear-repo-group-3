@@ -1,15 +1,32 @@
+
 ---
-//BarraDeBusqueda.astro
-//hoy solo se ve. empeiza a buscar cuando agreguemos javascript
-const { placeholder = "Buscar arte por nombre o categoria" } = Astro.props;
+const { placeholder = "Buscar obras por nombre, artista o categoría" } = Astro.props;
 ---
+
 <form class="busqueda" role="search" onsubmit="return false">
-  <label class="solo-lectores" for="buscar">Burcar artes</label>
-  <svg class="busqueda__icono" viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <label class="solo-lectores" for="buscar">Buscar obras</label>
+
+  <svg
+    class="busqueda__icono"
+    viewBox="0 0 24 24"
+    width="18"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
     <circle cx="11" cy="11" r="7"></circle>
     <path d="m20 20-3.5-3.5"></path>
   </svg>
-  <input class="busquedad__campo" id="buscar" type="search" placeholder={placeholder}/>
+
+  <input
+    class="busqueda__campo"
+    id="buscar"
+    type="search"
+    placeholder={placeholder}
+    autocomplete="off"
+  />
 </form>
 
 <style>
@@ -26,7 +43,7 @@ const { placeholder = "Buscar arte por nombre o categoria" } = Astro.props;
     pointer-events: none;
   }
 
-  .busquedad__campo {
+  .busqueda__campo {
     width: 100%;
     min-height: 48px;
     padding: 0 var(--esp-3) 0 calc(var(--esp-3) + 28px);
