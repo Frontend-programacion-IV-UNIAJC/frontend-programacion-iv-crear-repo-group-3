@@ -4,7 +4,7 @@ import { obras as obrasDePrueba } from "../data/datos-de-prueba.js";
 
 const API = "https://api.artic.edu/api/v1";
 const CAMPOS =
-  "id,title,artist_display,classification_title,date_display,medium_display,image_id";
+  "id,title,artist_display,classification_title,date_display,medium_display,image_id,is_public_domain";
 
 function construirUrlImagen(imageId, tamano = 600) {
   if (!imageId) return "img/portada.svg";
@@ -28,6 +28,7 @@ function estimarSiglo(obraApi) {
 
 export function adaptarObra(item) {
   const tieneImagen = Boolean(item.image_id);
+  publica: item.is_public_domain;
 
   return {
     id: String(item.id),

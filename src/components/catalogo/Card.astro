@@ -30,6 +30,7 @@ const rutaImagen = imagen?.startsWith("http")
       type="button"
       aria-label={`Guardar ${nombre} en favoritos`}
       aria-pressed="false"
+      data-id={id}
     >
       <svg
         viewBox="0 0 24 24"
@@ -60,7 +61,27 @@ const rutaImagen = imagen?.startsWith("http")
     </div>
   </div>
 </article>
+<script>
+  // Astro incluye este script UNA sola vez por pagina, aunque haya 25 tarjetas.
+  // Por eso busca TODOS los corazones de la pagina.
+  import { leerFavoritos, alternarFavorito } from "../../scripts/favoritos.js";
 
+  const guardados = leerFavoritos();
+
+  // <HTMLButtonElement> le dice a TypeScript que son botones (y que tienen dataset)
+  document.querySelectorAll<HTMLButtonElement>(".tarjeta__favorito").forEach((boton) => {
+    const id = boton.dataset.id ?? ""; // ?? "": si faltara el data-id, usa texto vacio
+
+    // Al cargar: pintar los que ya estaban guardados
+    boton.setAttribute("aria-pressed", String(guardados.includes(id)));
+
+    // Al hacer clic: guardar o quitar, y actualizar el boton
+    boton.addEventListener("click", () => {
+      const guardada = alternarFavorito(id);
+      boton.setAttribute("aria-pressed", String(guardada));
+    });
+  });
+</script>
 <style>
   .tarjeta {
     position: relative;
@@ -105,7 +126,7 @@ const rutaImagen = imagen?.startsWith("http")
     font-weight: 700;
   }
 
-  .tarjeta__favorito {
+  .tarjeta__favorito [aria-pressed="true"] {
     position: absolute;
     top: var(--esp-2);
     right: var(--esp-2);
@@ -119,6 +140,9 @@ const rutaImagen = imagen?.startsWith("http")
     background: var(--color-fondo);
     color: var(--color-texto);
     cursor: pointer;
+  }
+  .tarjeta__favorito [aria-pressed="true"] svg {
+    fill: var(--color-marca);
   }
 
   .tarjeta__favorito:hover {
