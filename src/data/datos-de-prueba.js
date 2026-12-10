@@ -1,64 +1,69 @@
 // src/data/datos-de-prueba.js
-// Seis obras de prueba con la misma estructura que devolverá el adaptador
-// de la API del Art Institute of Chicago para Arte Abierto.
+// Obras de respaldo con la misma estructura que devuelve adaptarObra.
+// Se usan si la API del Art Institute of Chicago no responde, y en /estados.
 
 export const obras = [
   {
     id: "27992",
     nombre: "Tarde de domingo en la isla de La Grande Jatte",
+    artista: "Georges Seurat (francés, 1859–1891)",
+    fecha: "1884–1886",
     categoria: "Pintura",
-    area: "Francia · 1884–1886",
+    tecnica: "Óleo sobre lienzo",
+    imageId: "",
     imagen: "img/portada.svg",
-    minutos: 10,
-    dificultad: "Clásico",
   },
   {
     id: "28560",
     nombre: "La habitación",
+    artista: "Vincent van Gogh (neerlandés, 1853–1890)",
+    fecha: "1889",
     categoria: "Pintura",
-    area: "Países Bajos · 1889",
+    tecnica: "Óleo sobre lienzo",
+    imageId: "",
     imagen: "img/portada.svg",
-    minutos: 10,
-    dificultad: "Posimpresionismo",
   },
   {
     id: "80607",
     nombre: "La gran ola de Kanagawa",
+    artista: "Katsushika Hokusai (japonés, 1760–1849)",
+    fecha: "1831",
     categoria: "Grabado",
-    area: "Japón · aprox. 1831",
+    tecnica: "Grabado en madera",
+    imageId: "",
     imagen: "img/portada.svg",
-    minutos: 5,
-    dificultad: "Ukiyo-e",
   },
   {
     id: "111628",
     nombre: "American Gothic",
+    artista: "Grant Wood (estadounidense, 1891–1942)",
+    fecha: "1930",
     categoria: "Pintura",
-    area: "Estados Unidos · 1930",
+    tecnica: "Óleo sobre tabla",
+    imageId: "",
     imagen: "img/portada.svg",
-    minutos: 10,
-    dificultad: "Regionalismo",
   },
   {
     id: "16568",
     nombre: "Pila de heno (atardecer)",
+    artista: "Claude Monet (francés, 1840–1926)",
+    fecha: "1890–1891",
     categoria: "Pintura",
-    area: "Francia · 1890–1891",
+    tecnica: "Óleo sobre lienzo",
+    imageId: "",
     imagen: "img/portada.svg",
-    minutos: 10,
-    dificultad: "Impresionismo",
   },
   {
     id: "6565",
     nombre: "Autorretrato",
+    artista: "Vincent van Gogh (neerlandés, 1853–1890)",
+    fecha: "1887",
     categoria: "Dibujo",
-    area: "Francia · aprox. 1887",
+    tecnica: "Tinta sobre papel",
+    imageId: "",
     imagen: "img/portada.svg",
-    minutos: 5,
-    dificultad: "Posimpresionismo",
   },
 ];
 
-// Listas calculadas desde los datos reales o de prueba sin duplicados
 export const categorias = [...new Set(obras.map((o) => o.categoria))];
 export const dificultades = [...new Set(obras.map((o) => o.dificultad))];

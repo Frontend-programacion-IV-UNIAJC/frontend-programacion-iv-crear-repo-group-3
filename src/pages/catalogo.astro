@@ -5,12 +5,14 @@ import BarraDeBusqueda from "../components/catalogo/BarraDeBusqueda.astro";
 import CardGrid from "../components/catalogo/CardGrid.astro";
 import Paginacion from "../components/catalogo/Paginacion.astro";
 import { obtenerObras } from "../services/api.js";
-import { obtenerPeriodo } from "../utils/periodos.js";
+import { obtenerPeriodo, compararPeriodos } from "../utils/periodos.js";
 
 const obras = await obtenerObras();
 
 const categorias = [...new Set(obras.map((obra) => obra.categoria))].sort();
-const periodos = [...new Set(obras.map((obra) => obtenerPeriodo(obra.fecha)))].sort();
+const periodos = [
+  ...new Set(obras.map((obra) => obtenerPeriodo(obra.fecha))),
+].sort(compararPeriodos);
 ---
 
 <Layout
