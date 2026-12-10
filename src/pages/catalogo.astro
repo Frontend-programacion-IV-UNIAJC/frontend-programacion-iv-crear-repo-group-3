@@ -54,8 +54,39 @@ const periodos = [
 
 
 <style>
+  .entrada {
+    max-width: var(--ancho-lectura);
+    color: var(--color-texto-suave);
+  }
+
+  /* Celular: filtros arriba y resultados debajo (una sola columna) */
+  .catalogo {
+    display: grid;
+    gap: var(--esp-4);
+    margin-top: var(--esp-5);
+  }
+
+  /* Escritorio: barra lateral de 240 px y el resto para las tarjetas */
+  @media (min-width: 900px) {
+    .catalogo {
+      grid-template-columns: 240px 1fr;
+      gap: var(--esp-5);
+      align-items: start;
+    }
+  }
 
   .catalogo__resultados {
+    min-width: 0;
     scroll-margin-top: 8rem;
+  }
+
+  .catalogo__conteo {
+    margin: var(--esp-3) 0;
+    font-size: var(--texto-s);
+    color: var(--color-texto-suave);
+  }
+
+  .catalogo__conteo strong {
+    color: var(--color-texto);
   }
 </style>

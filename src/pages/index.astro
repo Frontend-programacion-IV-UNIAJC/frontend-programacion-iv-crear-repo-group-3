@@ -2,9 +2,11 @@
 import Layout from "../layouts/Layout.astro";
 import Boton from "../components/ui/Boton.astro";
 import CardGrid from "../components/catalogo/CardGrid.astro";
-import { obtenerRecomendadas } from "../services/api.js";
+import { obtenerObras,obtenerRecomendadas } from "../services/api.js";
 
 const base = import.meta.env.BASE_URL;
+const todas = await obtenerObras();
+const ids=todas.map((obra) => obra.id);
 const destacadas = await obtenerRecomendadas(3);
 ---
 
@@ -24,9 +26,11 @@ const destacadas = await obtenerRecomendadas(3);
         </p>
         <div class="portada__acciones">
           <Boton href={`${base}catalogo`} tamano="grande">Ver el catálogo</Boton>
-          <Boton href={`${base}catalogo`} variante="secundario" tamano="grande">
-            Obra aleatoria
-          </Boton>
+          <span class="aleatoria" id="aleatoria" data-ids={JSON.stringify(ids)}>
+            <Boton href={`${base}catalogo`} variante="secundario" tamano="grande">
+              Obra aleatoria
+            </Boton>
+          </span>
         </div>
         <ul class="portada__datos">
           <li><strong>6</strong> Obras por página</li>
@@ -58,9 +62,6 @@ const destacadas = await obtenerRecomendadas(3);
     </div>
 
     <!-- (Catálogo) -->
-    <div class="pendiente-tarjetas">
-      <p class="pendiente">Aquí se renderizará la galería de obras destacadas desde la API del Art Institute of Chicago.</p>
-    </div>
     <CardGrid obras={destacadas} />
   </section>
 
@@ -81,7 +82,24 @@ const destacadas = await obtenerRecomendadas(3);
     </div>
   </section>
 </Layout>
+<script>
+  const contenedor = document.querySelector<HTMLElement>("#aleatoria");
+  const enlace = contenedor?.querySelector("a");
 
+  if (contenedor && enlace) {
+    const ids: string[] = JSON.parse(contenedor.dataset.ids ?? "[]");
+    const base = import.meta.env.BASE_URL.endsWith("/")
+      ? import.meta.env.BASE_URL
+      : `${import.meta.env.BASE_URL}/`;
+
+    enlace.addEventListener("click", (evento) => {
+      if (ids.length === 0) return; // sin obras: sigue al catálogo
+      evento.preventDefault();
+      const id = ids[Math.floor(Math.random() * ids.length)];
+      window.location.href = `${base}catalogo/${id}`;
+    });
+  }
+</script>
 <style>
 
   .portada {
@@ -186,4 +204,7 @@ const destacadas = await obtenerRecomendadas(3);
     font-size: var(--texto-s);
     color: var(--color-texto);
   }
+  .aleatoria {
+  display: contents;
+}
 </style>
