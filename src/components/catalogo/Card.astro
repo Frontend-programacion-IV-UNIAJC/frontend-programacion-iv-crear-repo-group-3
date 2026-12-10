@@ -114,7 +114,7 @@ const rutaImagen = imagen?.startsWith("http")
     background: var(--color-superficie);
   }
 
-  .tarjeta__tiempo {
+  /* .tarjeta__tiempo {
     position: absolute;
     left: var(--esp-2);
     bottom: var(--esp-2);
@@ -124,30 +124,38 @@ const rutaImagen = imagen?.startsWith("http")
     color: #ffffff;
     font-size: var(--texto-xs);
     font-weight: 700;
-  }
+  } */
 
-  .tarjeta__favorito [aria-pressed="true"] {
-    position: absolute;
-    top: var(--esp-2);
-    right: var(--esp-2);
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--color-borde);
-    border-radius: var(--radio-pildora);
-    background: var(--color-fondo);
-    color: var(--color-texto);
-    cursor: pointer;
-  }
-  .tarjeta__favorito [aria-pressed="true"] svg {
-    fill: var(--color-marca);
-  }
 
-  .tarjeta__favorito:hover {
-    color: var(--color-marca);
-  }
+.tarjeta__favorito {
+  position: absolute;
+  top: var(--esp-2);
+  right: var(--esp-2);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.tarjeta__favorito:hover {
+  color: var(--color-marca);
+}
+
+.tarjeta__favorito[aria-pressed="true"] {
+  color: #c62828;
+  border-color: #c62828;
+}
+
+.tarjeta__favorito[aria-pressed="true"] svg,
+.tarjeta__favorito[aria-pressed="true"] svg path {
+  fill: currentColor;
+}
 
   .tarjeta__cuerpo {
     display: flex;

@@ -1,10 +1,13 @@
 ---
+// catalogo/[id].astro
+// UNA plantilla que genera UNA página por obra: /catalogo/27992, /catalogo/80607...
 import Layout from "../../layouts/Layout.astro";
 import Etiqueta from "../../components/ui/Etiqueta.astro";
 import Boton from "../../components/ui/Boton.astro";
 import Estado from "../../components/ui/Estado.astro";
 import { obtenerObras } from "../../services/api.js";
 
+// getStaticPaths le dice a Astro QUÉ páginas construir. Se ejecuta en el build.
 export async function getStaticPaths() {
   const obras = await obtenerObras();
   return obras.map((obra) => ({
@@ -14,7 +17,7 @@ export async function getStaticPaths() {
 }
 
 const { obra } = Astro.props;
-const { nombre, artista, fecha, categoria, tecnica, imagen } = obra;
+const { id, nombre, artista, fecha, categoria, tecnica, imagen } = obra;
 
 const base = import.meta.env.BASE_URL;
 const baseLimpia = base.endsWith("/") ? base : `${base}/`;
@@ -22,6 +25,7 @@ const src = imagen.startsWith("http")
   ? imagen
   : `${baseLimpia}${imagen.replace(/^\/+/, "")}`;
 ---
+
 <Layout
   titulo={`${nombre} — Arte Abierto`}
   descripcion={`${nombre}, de ${artista}. ${categoria}, ${fecha}.`}
@@ -39,11 +43,11 @@ const src = imagen.startsWith("http")
         <p class="rotulo">{categoria}</p>
         <div class="detalle__titulo">
           <h1>{nombre}</h1>
-          <button class="detalle__guardar" type="button" aria-pressed="false">
+          <button class="detalle__guardar" type="button" aria-pressed="false" data-id={id}>
             <span aria-hidden="true">♡</span> Guardar
           </button>
         </div>
-        <p>{artista}</p>
+        <p class="detalle__artista">{artista}</p>
         <div class="detalle__etiquetas">
           <Etiqueta tono="marca">{fecha}</Etiqueta>
           <Etiqueta>{categoria}</Etiqueta>
@@ -73,3 +77,132 @@ const src = imagen.startsWith("http")
     </div>
   </div>
 </Layout>
+
+<script>
+  // El mismo cajón de favoritos que usan las tarjetas del catálogo.
+  import { leerFavoritos, alternarFavorito } from "../../scripts/favoritos.js";
+
+  const boton = document.querySelector<HTMLButtonElement>(".detalle__guardar")!;
+  const icono = boton.querySelector<HTMLSpanElement>("span")!;
+  const id = boton.dataset.id ?? "";
+
+  function pintar(guardada: boolean) {
+    boton.setAttribute("aria-pressed", String(guardada));
+    icono.textContent = guardada ? "♥" : "♡";
+    boton.lastChild!.textContent = guardada ? " Guardada" : " Guardar";
+  }
+
+  pintar(leerFavoritos().includes(id));
+  boton.addEventListener("click", () => pintar(alternarFavorito(id)));
+</script>
+
+<style>
+  .detalle {
+    display: grid;
+    gap: var(--esp-5);
+    padding-block: var(--esp-5);
+  }
+
+  .detalle__volver {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    min-height: 44px;
+    padding: 0 var(--esp-3);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-pildora);
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Celular: imagen arriba y datos debajo. Escritorio: dos columnas. */
+  .detalle__cabecera {
+    display: grid;
+    gap: var(--esp-4);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .detalle__cabecera {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--esp-6);
+    }
+  }
+
+  /* contain: una pintura no debe recortarse como una foto de receta */
+  .detalle__imagen {
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: var(--radio-l);
+    box-shadow: var(--sombra-2);
+    background: var(--color-superficie);
+  }
+
+  .detalle__info {
+    min-width: 0;
+  }
+
+  .detalle__titulo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--esp-3);
+  }
+
+  .detalle__titulo h1 {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .detalle__artista {
+    margin: var(--esp-2) 0 0;
+    color: var(--color-texto-suave);
+  }
+
+  .detalle__guardar {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 var(--esp-3);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-pildora);
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .detalle__guardar[aria-pressed="true"] {
+  border-color: #c62828;
+  background: var(--color-marca-suave);
+  color: #c62828;
+}
+
+  .detalle__etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+    margin-top: var(--esp-4);
+  }
+
+  .detalle__cuerpo {
+    max-width: var(--ancho-lectura);
+    padding: var(--esp-4);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-m);
+    background: var(--color-fondo);
+  }
+
+  .detalle__cuerpo h2 {
+    margin-top: 0;
+  }
+
+  .detalle__cuerpo p {
+    margin-bottom: 0;
+  }
+</style>

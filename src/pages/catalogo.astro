@@ -1,24 +1,20 @@
-
 ---
 import Layout from "../layouts/Layout.astro";
 import Filtros from "../components/catalogo/Filtros.astro";
 import BarraDeBusqueda from "../components/catalogo/BarraDeBusqueda.astro";
 import CardGrid from "../components/catalogo/CardGrid.astro";
 import Paginacion from "../components/catalogo/Paginacion.astro";
-import { obtenerObras } from "../services/api";
+import { obtenerObras } from "../services/api.js";
 import { obtenerPeriodo } from "../utils/periodos.js";
 
 const obras = await obtenerObras();
 
 const categorias = [...new Set(obras.map((obra) => obra.categoria))].sort();
-
-const periodos = [
-  ...new Set(obras.map((obra) => obtenerPeriodo(obra.fecha)))
-].sort();
+const periodos = [...new Set(obras.map((obra) => obtenerPeriodo(obra.fecha)))].sort();
 ---
 
 <Layout
-  titulo="Catálogo — ArteAbierto"
+  titulo="Catálogo — Arte Abierto"
   descripcion="Explora y descubre obras de arte del Art Institute of Chicago."
   activo="catalogo"
 >
@@ -37,53 +33,27 @@ const periodos = [
 
         <p class="catalogo__conteo" id="conteo-obras" role="status" aria-live="polite">
           <strong>{obras.length}</strong> obras encontradas
-            </p>
+        </p>
 
-            <p id="sin-resultados" hidden>
-              No se encontraron obras. Intenta cambiar la búsqueda o los filtros.
-            </p>
+        <p id="sin-resultados" hidden>
+          No se encontraron obras. Intenta cambiar la búsqueda o los filtros.
+        </p>
 
         <CardGrid obras={obras} />
-        <Paginacion actual={1} total={3} />
+        <Paginacion />
       </div>
     </div>
   </div>
 </Layout>
 
-<style>
-  .entrada {
-    max-width: var(--ancho-lectura);
-    color: var(--color-texto-suave);
-  }
-
-  .catalogo {
-    display: grid;
-    gap: var(--esp-4);
-    margin-top: var(--esp-5);
-  }
-
-  @media (min-width: 900px) {
-    .catalogo {
-      grid-template-columns: 240px 1fr;
-      gap: var(--esp-5);
-      align-items: start;
-    }
-  }
-
-  .catalogo__resultados {
-    min-width: 0;
-  }
-
-  .catalogo__conteo {
-    margin: var(--esp-3) 0;
-    font-size: var(--texto-s);
-    color: var(--color-texto-suave);
-  }
-
-  .catalogo__conteo strong {
-    color: var(--color-texto);
-  }
-</style>
 <script>
   import "../scripts/catalogo.js";
 </script>
+
+
+<style>
+
+  .catalogo__resultados {
+    scroll-margin-top: 8rem;
+  }
+</style>
