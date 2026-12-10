@@ -11,7 +11,7 @@ const totalPaginasTexto = document.querySelector("#total-paginas");
 const botonAnterior = document.querySelector('[data-accion="anterior"]');
 const botonSiguiente = document.querySelector('[data-accion="siguiente"]');
 
-const obrasPorPagina = 12;
+const obrasPorPagina = 6;
 let paginaActual = 1;
 
 const filtros = {
