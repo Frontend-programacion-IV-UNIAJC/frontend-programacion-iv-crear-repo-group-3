@@ -146,8 +146,8 @@ En GitHub debe estar configurado una sola vez: **Settings → Pages → Source: 
 | --- | --- | --- | --- | --- |
 | Inicio |100 |100 |96 |100 |
 | Catálogo |99|100 |96 |100 |
-| Favoritos | | | | |
-| Contacto | | | | |
+| Favoritos |100 |100 |96 |100 |
+| Contacto |99 |100 |96 |100 |
 | Acerca de | | | | |
 
 
