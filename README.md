@@ -18,8 +18,8 @@ El análisis completo esta en el briefing
 
 | Nombre                      | Usuario de GitHub | Qué hizo                                                                                                                                                                                                                                                                                          |
 | --------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Jimmi Antonio Calvo Hoyos] | Jantoniocalvo     | [Estructura del proyecto en Astro, layout responsive y navegación, conexión con la API del Art Institute (api.js), página de detalle, descarga de imágenes en el build, traducción de categorías, ajustes de catálogo y favoritos, publicación en gh-pages, y evidencias (capturas y Lighthouse)] |
-| [Victor Izquierdo]          | [Victor1686]      | [Buscador, filtros y paginación del catálogo]                                                                                                                                                                                                                                                     |
+| Jimmi Antonio Calvo Hoyos | Jantoniocalvo     | [Estructura del proyecto en Astro, layout responsive y navegación, conexión con la API del Art Institute (api.js), página de detalle, descarga de imágenes en el build, traducción de categorías, ajustes de catálogo y favoritos, publicación en gh-pages, y evidencias (capturas y Lighthouse)] |
+| Victor Izquierdo          | [Victor1686]      | [Buscador, filtros y paginación del catálogo]                                                                                                                                                                                                                                                     |
 
 Debe coincidir con los commits del repositorio.
 
