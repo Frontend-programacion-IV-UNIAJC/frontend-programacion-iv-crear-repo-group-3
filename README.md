@@ -144,9 +144,13 @@ En GitHub debe estar configurado una sola vez: **Settings → Pages → Source: 
 
 | Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
 | --- | --- | --- | --- | --- |
-| Inicio | | | | |
-| Catálogo | | | | |
-| Detalle | | | | |
+| Inicio |100 |100 |96 |100 |
+| Catálogo |99|100 |96 |100 |
+| Favoritos | | | | |
+| Contacto | | | | |
+| Acerca de | | | | |
+
+
 
 Lo que se hizo para cuidar el rendimiento:
 

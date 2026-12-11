@@ -26,15 +26,15 @@ const base = import.meta.env.BASE_URL;
 
     <CardGrid obras={obras} mostrar={0} />
 
-    <div id="sin-favoritos" hidden>
-      <Estado
-        tipo="vacio"
-        titulo="Todavia no guardas obras"
-        mensaje="Toca el corazon de una obra  en el catalogo y aparecera aqui."
-      >
-        <Boton href={`${base}catalogo`}>Ir al catalogo</Boton>
-      </Estado>
-    </div>
+    <div id="sin-favoritos">
+  <Estado
+    tipo="vacio"
+    titulo="Todavía no guardas obras"
+    mensaje="Toca el corazón de una obra en el catálogo y aparecerá aquí."
+  >
+    <Boton href={`${base}catalogo`}>Ir al catálogo</Boton>
+  </Estado>
+</div>
 
     <noscript>
       <p class="favoritos__aviso">Para ver tus favoritos, activa JavaScript en tu navegador.</p>
@@ -74,6 +74,7 @@ const base = import.meta.env.BASE_URL;
   }
 
   .favoritos__conteo {
+    min-height: 1.5em;
     margin: var(--esp-4) 0 var(--esp-3);
     font-size: var(--texto-s);
     font-weight: 600;
