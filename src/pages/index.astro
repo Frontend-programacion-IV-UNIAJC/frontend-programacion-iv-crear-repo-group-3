@@ -7,7 +7,27 @@ import { obtenerObras,obtenerRecomendadas } from "../services/api.js";
 const base = import.meta.env.BASE_URL;
 const todas = await obtenerObras();
 const ids=todas.map((obra) => obra.id);
-const destacadas = await obtenerRecomendadas(3);
+const destacadas = await obtenerRecomendadas(4);
+
+import { obtenerPeriodo } from "../utils/periodos.js";
+
+const normalizar = (t: string) =>
+  t.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
+
+// Los valores más frecuentes, para mostrar filtros que sí tienen resultados
+function masFrecuentes(valores: string[], cuantos: number, excluir: string[]) {
+  const cuenta = new Map<string, number>();
+  for (const v of valores) {
+    if (!excluir.includes(v)) cuenta.set(v, (cuenta.get(v) ?? 0) + 1);
+  }
+  return [...cuenta.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, cuantos)
+    .map(([v]) => v);
+}
+
+const categoriasTop = masFrecuentes(todas.map((o) => o.categoria), 2, ["Otras"]);
+const periodosTop = masFrecuentes(todas.map((o) => obtenerPeriodo(o.fecha)), 2, ["Desconocido"]);
 ---
 
 <Layout
@@ -70,14 +90,20 @@ const destacadas = await obtenerRecomendadas(3);
     <div class="explorar__contenido">
       <div>
         <p class="rotulo">Filtros de navegación</p>
-        <h2>Explora por técnica y período</h2>
+        <h2>Explora por tipo de obra y período</h2>
         <p class="portada__entrada">Filtra la colección de manera inmediata según los estilos artísticos y las épocas que más te interesen.</p>
       </div>
       <div class="explorar__grid-ejemplo">
-        <div class="filtro-card">Técnica Aerógrafo</div>
-        <div class="filtro-card">Técnica Arte digital</div>
-        <div class="filtro-card">Período Paleolítico</div>
-        <div class="filtro-card">Período Neolítico</div>
+        {categoriasTop.map((c) => (
+          <a class="filtro-card" href={`${base}catalogo?categoria=${encodeURIComponent(normalizar(c))}`}>
+            Tipo: {c}
+          </a>
+        ))}
+        {periodosTop.map((p) => (
+          <a class="filtro-card" href={`${base}catalogo?periodo=${encodeURIComponent(normalizar(p))}`}>
+            Período: {p}
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -206,5 +232,14 @@ const destacadas = await obtenerRecomendadas(3);
   }
   .aleatoria {
   display: contents;
-}
+  }
+  .filtro-card {
+    display: block;
+    text-decoration: none;
+  }
+
+  .filtro-card:hover {
+    border-color: var(--color-marca);
+    color: var(--color-marca);
+  }
 </style>

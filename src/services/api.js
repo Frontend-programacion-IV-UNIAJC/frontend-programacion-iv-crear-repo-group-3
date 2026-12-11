@@ -1,6 +1,7 @@
 // src/services/api.js
 // Todo lo que habla con la API del Art Institute of Chicago vive aquí.
 import { obras as obrasDePrueba } from "../data/datos-de-prueba.js";
+import { traducirCategoria } from "../utils/traducciones.js";
 
 /**
  * Una obra con NUESTRA forma (la misma de datos-de-prueba.js).
@@ -26,7 +27,7 @@ export function adaptarObra(item) {
     nombre: item.title?.trim() || "Obra sin título",
     artista: item.artist_display?.trim() || "Autor desconocido",
     fecha: item.date_display?.trim() || "Fecha no registrada",
-    categoria: item.classification_title?.trim() || "Obra",
+    categoria: traducirCategoria(item.classification_title),
     tecnica: item.medium_display?.trim() || "",
     imageId: item.image_id || "",
     // Ruta relativa: la imagen se descarga en el build (src/pages/imagen/[id].jpg.js)

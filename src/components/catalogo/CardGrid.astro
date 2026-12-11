@@ -13,7 +13,7 @@ const normalizar = (t: string) =>
     <li
       hidden={i >= mostrar}
       data-id={obra.id}
-      data-buscar={normalizar(`${obra.nombre ?? ""} ${obra.artista ?? ""} ${obra.tecnica ?? ""}`)}
+      data-buscar={normalizar(`${obra.nombre ?? ""} ${obra.artista ?? ""} ${obra.tecnica ?? ""}${obra.categoria ?? ""}`)}
       data-categoria={normalizar(obra.categoria ?? "")}
       data-periodo={obra.fecha ? normalizar(obtenerPeriodo(obra.fecha)) : "desconocido"}
     ><Card obra={obra} /></li>

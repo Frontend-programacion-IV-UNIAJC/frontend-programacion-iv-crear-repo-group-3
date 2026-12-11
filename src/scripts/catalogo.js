@@ -101,10 +101,7 @@ botonesFiltro.forEach((boton) => {
 
     botonesFiltro.forEach((otroBoton) => {
       if (otroBoton.dataset.filtro === tipo) {
-        otroBoton.setAttribute(
-          "aria-pressed",
-          String(otroBoton === boton)
-        );
+        otroBoton.setAttribute("aria-pressed", String(otroBoton === boton));
       }
     });
 
@@ -123,6 +120,17 @@ botonAnterior?.addEventListener("click", () => {
 botonSiguiente?.addEventListener("click", () => {
   paginaActual++;
   aplicarFiltros();
+});
+
+// Aplicar filtros desde la URL (si hay) que recibe de Index.astro
+const params = new URLSearchParams(window.location.search);
+["categoria", "periodo"].forEach((tipo) => {
+  const valor = params.get(tipo);
+  if (!valor) return;
+  const boton = [...botonesFiltro].find(
+    (b) => b.dataset.filtro === tipo && b.dataset.valor === valor,
+  );
+  boton?.click();
 });
 
 aplicarFiltros();
