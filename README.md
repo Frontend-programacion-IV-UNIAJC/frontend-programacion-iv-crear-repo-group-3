@@ -16,24 +16,24 @@ El análisis completo esta en el briefing
 
 ## Integrantes
 
-| Nombre | Usuario de GitHub | Qué hizo |
-| --- | --- | --- |
-| [Jimmi Antonio Calvo Hoyos] | [usuario] | [Qué parte construyó] |
-| [Nombre 3] | [usuario] | [Qué parte construyó] |
+| Nombre                      | Usuario de GitHub | Qué hizo              |
+| --------------------------- | ----------------- | --------------------- |
+| [Jimmi Antonio Calvo Hoyos] | [usuario]         | [Qué parte construyó] |
+| [Nombre 3]                  | [usuario]         | [Qué parte construyó] |
 
 Debe coincidir con los commits del repositorio.
 
 ## Pantallas
 
-| Pantalla | Ruta | Qué hace |
-| --- | --- | --- |
-| Inicio | `/` | Presenta el sitio, muestra obras destacadas, ofrece una obra aleatoria y enlaces a filtros del catálogo |
-| Catálogo | `/catalogo` | Búsqueda, filtros por tipo de obra y período, paginación y corazón para guardar |
-| Detalle | `/catalogo/[id]` | Imagen, artista, fecha, técnica y botón Guardar. Una página por obra |
-| Favoritos | `/favoritos` | Las obras guardadas en este navegador |
-| Contacto | `/contacto` | Formulario validado con JavaScript |
-| Acerca de | `/acerca-de` | Propósito del proyecto, decisiones de diseño y créditos |
-| Estados | `/estados` | Referencia de interfaz: cargando, con datos, vacío y error |
+| Pantalla  | Ruta             | Qué hace                                                                                                |
+| --------- | ---------------- | ------------------------------------------------------------------------------------------------------- |
+| Inicio    | `/`              | Presenta el sitio, muestra obras destacadas, ofrece una obra aleatoria y enlaces a filtros del catálogo |
+| Catálogo  | `/catalogo`      | Búsqueda, filtros por tipo de obra y período, paginación y corazón para guardar                         |
+| Detalle   | `/catalogo/[id]` | Imagen, artista, fecha, técnica y botón Guardar. Una página por obra                                    |
+| Favoritos | `/favoritos`     | Las obras guardadas en este navegador                                                                   |
+| Contacto  | `/contacto`      | Formulario validado con JavaScript                                                                      |
+| Acerca de | `/acerca-de`     | Propósito del proyecto, decisiones de diseño y créditos                                                 |
+| Estados   | `/estados`       | Referencia de interfaz: cargando, con datos, vacío y error                                              |
 
 ## Datos
 
@@ -55,13 +55,13 @@ El servidor de imágenes del museo responde con error 403 a las peticiones hecha
 
 Solo donde hay interacción. El resto es HTML y CSS.
 
-| Dónde | Qué hace |
-| --- | --- |
-| Inicio | Botón "Obra aleatoria" y filtros que llevan al catálogo ya filtrado (`?categoria=` y `?periodo=`) |
-| Catálogo | Busca (sin tildes ni mayúsculas), filtra por tipo de obra y período, pagina y dice cuántas hay |
-| Tarjetas y detalle | Guardar y quitar de favoritos, con `aria-pressed` |
-| Favoritos | Muestra solo las guardadas, guardadas en `localStorage` con la clave `arteabierto:favoritos` |
-| Contacto | Valida cada campo, escribe el error debajo y lleva el foco al primero que está mal |
+| Dónde              | Qué hace                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------- |
+| Inicio             | Botón "Obra aleatoria" y filtros que llevan al catálogo ya filtrado (`?categoria=` y `?periodo=`) |
+| Catálogo           | Busca (sin tildes ni mayúsculas), filtra por tipo de obra y período, pagina y dice cuántas hay    |
+| Tarjetas y detalle | Guardar y quitar de favoritos, con `aria-pressed`                                                 |
+| Favoritos          | Muestra solo las guardadas, guardadas en `localStorage` con la clave `arteabierto:favoritos`      |
+| Contacto           | Valida cada campo, escribe el error debajo y lleva el foco al primero que está mal                |
 
 El código compartido de favoritos está en `src/scripts/favoritos.js`, y el del catálogo en `src/scripts/catalogo.js`.
 
@@ -78,12 +78,12 @@ npm run dev
 
 Abrir la dirección que aparece en la terminal: `http://localhost:4321/frontend-programacion-iv-crear-repo-group-3/`
 
-| Comando | Qué hace |
-| --- | --- |
-| `npm run dev` | Servidor de desarrollo, se actualiza al guardar |
-| `npm run build` | Construye el sitio en `dist/` |
-| `npm run preview` | Sirve `dist/` para revisarlo antes de publicar |
-| `npm run deploy` | Construye y publica en la rama `gh-pages` |
+| Comando           | Qué hace                                        |
+| ----------------- | ----------------------------------------------- |
+| `npm run dev`     | Servidor de desarrollo, se actualiza al guardar |
+| `npm run build`   | Construye el sitio en `dist/`                   |
+| `npm run preview` | Sirve `dist/` para revisarlo antes de publicar  |
+| `npm run deploy`  | Construye y publica en la rama `gh-pages`       |
 
 ## Cómo se publica
 
@@ -100,12 +100,12 @@ npm run deploy
 
 En GitHub debe estar configurado una sola vez: **Settings → Pages → Source: Deploy from a branch → Branch: `gh-pages` / `(root)`**.
 
-| Pieza | Para qué sirve |
-| --- | --- |
+| Pieza                        | Para qué sirve                                                                |
+| ---------------------------- | ----------------------------------------------------------------------------- |
 | `base` en `astro.config.mjs` | Debe ser `/nombre-del-repositorio/`. Sin eso los enlaces y los estilos fallan |
-| `site` en `astro.config.mjs` | La dirección de GitHub Pages de la organización |
-| `public/.nojekyll` | Evita que GitHub procese el sitio con Jekyll, que ignora la carpeta `_astro/` |
-| `--dotfiles` en el script | Sube `.nojekyll`, que empieza con punto |
+| `site` en `astro.config.mjs` | La dirección de GitHub Pages de la organización                               |
+| `public/.nojekyll`           | Evita que GitHub procese el sitio con Jekyll, que ignora la carpeta `_astro/` |
+| `--dotfiles` en el script    | Sube `.nojekyll`, que empieza con punto                                       |
 
 ## Estructura
 
@@ -142,15 +142,14 @@ En GitHub debe estar configurado una sola vez: **Settings → Pages → Source: 
 
 ## Rendimiento
 
-| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
-| --- | --- | --- | --- | --- |
-| Inicio |100 |100 |96 |100 |
-| Catálogo |99|100 |96 |100 |
-| Favoritos |100 |100 |96 |100 |
-| Contacto |99 |100 |96 |100 |
-| Acerca de | | | | |
-
-
+| Página    | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
+| --------- | ----------- | ------------- | ---------------- | --- |
+| Inicio    | 100         | 100           | 96               | 100 |
+| Catálogo  | 99          | 100           | 96               | 100 |
+| Detalle   | 99          | 100           | 96               | 100 |
+| Favoritos | 100         | 100           | 96               | 100 |
+| Contacto  | 99          | 100           | 96               | 100 |
+| Acerca de | 100         | 100           | 96               | 100 |
 
 Lo que se hizo para cuidar el rendimiento:
 
@@ -160,15 +159,15 @@ Lo que se hizo para cuidar el rendimiento:
 
 ## Decisiones
 
-| Decisión | Por qué |
-| --- | --- |
-| Astro y sitio estático | Las obras no cambian cada minuto. Pedirlas al construir hace el sitio rápido y GitHub Pages lo sirve gratis |
-| Solo obras de dominio público | Son las que el museo permite descargar y mostrar |
-| Imágenes descargadas en el build | El servidor del museo rechaza las peticiones desde un navegador ajeno |
-| CSS propio con variables | Colores, tipos y espacios viven en un solo archivo |
-| Favoritos en `localStorage` | No hace falta cuenta ni servidor |
-| El formulario no envía a ningún servidor | El sitio es estático. Se valida y se confirma en pantalla |
-| Filtros del inicio como enlaces con parámetros | Es la forma más simple de llevar al catálogo ya filtrado en un sitio estático |
+| Decisión                                       | Por qué                                                                                                     |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Astro y sitio estático                         | Las obras no cambian cada minuto. Pedirlas al construir hace el sitio rápido y GitHub Pages lo sirve gratis |
+| Solo obras de dominio público                  | Son las que el museo permite descargar y mostrar                                                            |
+| Imágenes descargadas en el build               | El servidor del museo rechaza las peticiones desde un navegador ajeno                                       |
+| CSS propio con variables                       | Colores, tipos y espacios viven en un solo archivo                                                          |
+| Favoritos en `localStorage`                    | No hace falta cuenta ni servidor                                                                            |
+| El formulario no envía a ningún servidor       | El sitio es estático. Se valida y se confirma en pantalla                                                   |
+| Filtros del inicio como enlaces con parámetros | Es la forma más simple de llevar al catálogo ya filtrado en un sitio estático                               |
 
 ## Créditos
 
